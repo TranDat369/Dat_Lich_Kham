@@ -8,6 +8,7 @@
 
   <body>
     <!-- HEADER -->
+
     <header>
       <div class="logo">🏥 BỆNH VIỆN SÀI GÒN</div>
 
@@ -29,29 +30,28 @@
       <p>Đặt lịch khám nhanh chóng - tiết kiệm thời gian</p>
     </section>
 
-    <!-- FORM ĐẶT LỊCH -->
+    <!-- FORM -->
 
     <section class="appointment">
       <h2>Đặt Lịch Khám</h2>
 
-      <form>
+      <form id="appointmentForm">
         <div class="form-group">
-          <input type="text" placeholder="Họ và tên" />
-
-          <input type="tel" placeholder="Số điện thoại" />
+          <input type="text" id="name" placeholder="Họ và tên" />
+          <input type="tel" id="phone" placeholder="Số điện thoại" />
         </div>
 
         <div class="form-group">
-          <select>
-            <option>Chọn khoa khám</option>
+          <select id="khoa">
+            <option value="">Chọn khoa khám</option>
             <option>Tim mạch</option>
             <option>Nhi khoa</option>
             <option>Da liễu</option>
             <option>Thần kinh</option>
           </select>
 
-          <select>
-            <option>Chọn bác sĩ</option>
+          <select id="bacsi">
+            <option value="">Chọn bác sĩ</option>
             <option>Bác sĩ Nguyễn Văn A</option>
             <option>Bác sĩ Trần Văn B</option>
             <option>Bác sĩ Lê Văn C</option>
@@ -59,10 +59,10 @@
         </div>
 
         <div class="form-group">
-          <input type="date" />
+          <input type="date" id="date" />
 
-          <select>
-            <option>Chọn giờ khám</option>
+          <select id="gio">
+            <option value="">Chọn giờ khám</option>
             <option>08:00</option>
             <option>09:00</option>
             <option>10:00</option>
@@ -73,53 +73,30 @@
           </select>
         </div>
 
-        <textarea placeholder="Triệu chứng (nếu có)"></textarea>
+        <textarea id="trieuchung" placeholder="Triệu chứng (nếu có)"></textarea>
 
         <button type="submit">Đặt lịch khám</button>
       </form>
     </section>
 
-    <!-- DANH SÁCH LỊCH KHÁM -->
+    <!-- TABLE -->
 
     <section class="schedule">
       <h2>Lịch khám đã đặt</h2>
 
       <table>
-        <tr>
-          <th>ID</th>
-          <th>Họ tên</th>
-          <th>Khoa</th>
-          <th>Bác sĩ</th>
-          <th>Ngày khám</th>
-          <th>Giờ</th>
-        </tr>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Họ tên</th>
+            <th>Khoa</th>
+            <th>Bác sĩ</th>
+            <th>Ngày khám</th>
+            <th>Giờ</th>
+          </tr>
+        </thead>
 
-        <tr>
-          <td>01</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-        </tr>
-
-        <tr>
-          <td>02</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-        </tr>
-
-        <tr>
-          <td>03</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-          <td>---</td>
-        </tr>
+        <tbody id="scheduleTable"></tbody>
       </table>
     </section>
 
@@ -128,5 +105,7 @@
     <footer>
       <p>© 2026 Hệ thống đặt lịch khám bệnh viện</p>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
